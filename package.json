@@ -1,0 +1,30 @@
+{
+  "name": "pdf-toc-outline-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency Node.js CLI to audit PDF /Outlines bookmark structures, outline item counts, /Dest targets, and /Page count before generating a printable Table of Contents.",
+  "bin": {
+    "pdf-toc-outline-audit": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "pdf-toc",
+    "pdf-bookmarks",
+    "outlines",
+    "table-of-contents",
+    "pdf-audit",
+    "cli",
+    "zero-dependency"
+  ],
+  "homepage": "https://www.pdffields.com/add-table-of-contents-to-pdf",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pdffields/pdf-toc-outline-audit.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
