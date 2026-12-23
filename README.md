@@ -1,26 +1,24 @@
 # pdf-toc-outline-audit
 
-Zero-dependency Node.js CLI to audit PDF /Outlines bookmark structures, outline item counts, /Dest targets, and /Page count before generating a printable Table of Contents.
-
-Companion zero-upload web utility: [https://www.pdffields.com/add-table-of-contents-to-pdf](https://www.pdffields.com/add-table-of-contents-to-pdf)
-
-## Requirements
-
-- Node.js `>=18` (zero runtime dependencies)
+Zero-dependency Node.js CLI to audit ISO 32000-1 PDF `/Outlines` bookmark trees, clickable `/Link` and `/GoTo` Table of Contents destinations, `/PageLabels`, and `%%EOF` cleanliness.
 
 ## Usage
 
 ```bash
-git clone https://github.com/pdffields/pdf-toc-outline-audit.git
-node pdf-toc-outline-audit/cli.mjs <input-file>
+node cli.mjs report.pdf
+node cli.mjs report.pdf --json
 ```
 
 ## Run Tests
 
 ```bash
-node --test pdf-toc-outline-audit/test.mjs
+npm test
 ```
+
+## Browser Tool
+
+Generate clickable visual Table of Contents pages and ISO `/Outlines` sidebar bookmarks locally in browser RAM (0 KB uploaded) at [PDFFields Add Table of Contents to PDF](https://www.pdffields.com/add-table-of-contents-to-pdf).
 
 ## License
 
-MIT License (c) 2026 PDFFields. Support: ezra@pdffields.com
+MIT

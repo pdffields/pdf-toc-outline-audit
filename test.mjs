@@ -1,30 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inspectPdfOutlines } from "./cli.mjs";
+import { auditPdfToc } from "./cli.mjs";
 
-test("1. detects /Outlines root, bookmark titles, and /GoTo targets", () => {
+test("passes PDF with /Outlines, /Title, and clickable /Link /GoTo anchors", () => {
   const pdf = Buffer.from(
-    "%PDF-1.7\n1 0 obj << /Type /Catalog /Outlines 2 0 R /Pages 3 0 R >> endobj\n" +
-    "2 0 obj << /Type /Outlines /Count 2 >> endobj\n" +
-    "4 0 obj << /Title (Chapter 1 Overview) /A << /S /GoTo /D [5 0 R /Fit] >> >> endobj\n" +
-    "5 0 obj << /Type /Page >> endobj\n%%EOF\n",
+    "%PDF-1.7\n1 0 obj << /Type /Catalog /Outlines 2 0 R /PageLabels <<>> >> endobj\n" +
+    "2 0 obj << /Type /Outlines /First 3 0 R >> endobj\n" +
+    "3 0 obj << /Title (Chapter 1) /Dest [4 0 R /Fit] >> endobj\n" +
+    "4 0 obj << /Type /Page /Annots [5 0 R] >> endobj\n" +
+    "5 0 obj << /Subtype /Link /A << /S /GoTo /D [4 0 R /Fit] >> >> endobj\n%%EOF\n",
     "latin1"
   );
-  const r = inspectPdfOutlines(pdf);
-  assert.equal(r.hasOutlinesRoot, true);
-  assert.equal(r.outlineTitleCount, 1);
-  assert.equal(r.gotoActionCount, 1);
-  assert.equal(r.pageCount, 1);
+  const res = auditPdfToc(pdf);
+  assert.equal(res.status, "PASS");
+  assert.equal(res.hasOutlines, true);
+  assert.equal(res.outlineItems, 1);
+  assert.equal(res.linkAnnots, 1);
+  assert.equal(res.goToActions, 1);
 });
 
-test("2. reports missing outlines on flat PDF cleanly", () => {
+test("warns when /Outlines are missing", () => {
   const pdf = Buffer.from("%PDF-1.7\n1 0 obj << /Type /Page >> endobj\n%%EOF\n", "latin1");
-  const r = inspectPdfOutlines(pdf);
-  assert.equal(r.hasOutlinesRoot, false);
-  assert.equal(r.outlineTitleCount, 0);
-  assert.equal(r.readyForToc, true);
+  const res = auditPdfToc(pdf);
+  assert.equal(res.status, "WARN");
+  assert.equal(res.hasOutlines, false);
 });
 
-test("3. rejects non-PDF inputs", () => {
-  assert.throws(() => inspectPdfOutlines(Buffer.from("plain text file content")), /not a valid PDF/);
+test("rejects non-PDF header", () => {
+  assert.throws(() => auditPdfToc(Buffer.from("plain text")), /Not a valid PDF/);
 });

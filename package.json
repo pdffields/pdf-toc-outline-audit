@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
-  "description": "Zero-dependency Node.js CLI to audit PDF /Outlines bookmark structures, outline item counts, /Dest targets, and /Page count before generating a printable Table of Contents.",
+  "description": "Zero-dependency Node.js CLI to inspect ISO 32000-1 PDF /Outlines bookmark trees, /Link annotations, and /PageLabels for Table of Contents QA.",
   "bin": {
     "pdf-toc-outline-audit": "./cli.mjs"
   },
@@ -11,11 +11,12 @@
     "test": "node --test"
   },
   "keywords": [
-    "pdf-toc",
-    "pdf-bookmarks",
-    "outlines",
+    "pdf",
+    "toc",
     "table-of-contents",
-    "pdf-audit",
+    "bookmarks",
+    "outlines",
+    "iso-32000",
     "cli",
     "zero-dependency"
   ],
@@ -24,7 +25,5 @@
     "type": "git",
     "url": "https://github.com/pdffields/pdf-toc-outline-audit.git"
   },
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "author": "PDFFields <ezra@pdffields.com>"
 }
